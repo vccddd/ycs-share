@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Orleans.Core.Abstractions" />
+    <PackageReference Include="Microsoft.Orleans.Sdk" />
+    <PackageReference Include="YDotNet" />
+    <PackageReference Include="YDotNet.Native.MacOS" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\YCShare.Orleans.Contracts\YCShare.Orleans.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

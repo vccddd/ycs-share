@@ -1,0 +1,6 @@
+@YCShare.Server_HostAddress = http://localhost:5259
+
+GET {{YCShare.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

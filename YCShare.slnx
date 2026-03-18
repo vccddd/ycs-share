@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/YCShare.Application/YCShare.Application.csproj" />
+    <Project Path="src/YCShare.Contracts/YCShare.Contracts.csproj" />
+    <Project Path="src/YCShare.Core/YCShare.Core.csproj" />
+    <Project Path="src/YCShare.Infrastructure.Postgres/YCShare.Infrastructure.Postgres.csproj" />
+    <Project Path="src/YCShare.Infrastructure.Redis/YCShare.Infrastructure.Redis.csproj" />
+    <Project Path="src/YCShare.Infrastructure.S3/YCShare.Infrastructure.S3.csproj" />
+    <Project Path="src/YCShare.Infrastructure/YCShare.Infrastructure.csproj" />
+    <Project Path="src/YCShare.Orleans.Contracts/YCShare.Orleans.Contracts.csproj" />
+    <Project Path="src/YCShare.Orleans.Grains/YCShare.Orleans.Grains.csproj" />
+    <Project Path="src/YCShare.Server/YCShare.Server.csproj" />
+    <Project Path="src/YCShare.Worker/YCShare.Worker.csproj" />
+  </Folder>
+</Solution>

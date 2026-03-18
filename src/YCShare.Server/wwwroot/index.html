@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YCShare Demo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4efe8;
+      --panel: rgba(255, 251, 247, 0.92);
+      --panel-border: rgba(90, 57, 31, 0.12);
+      --text: #2f241d;
+      --muted: #74685f;
+      --accent: #b35c2e;
+      --accent-strong: #8e431b;
+      --shadow: 0 20px 50px rgba(87, 52, 24, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(211, 132, 75, 0.16), transparent 28%),
+        radial-gradient(circle at right 20%, rgba(148, 185, 164, 0.18), transparent 30%),
+        linear-gradient(180deg, #f9f4ee 0%, var(--bg) 100%);
+    }
+
+    .shell {
+      width: min(1100px, calc(100vw - 32px));
+      margin: 24px auto;
+      padding: 24px;
+      border: 1px solid var(--panel-border);
+      border-radius: 24px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .title {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      margin: 8px 0 0;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(140px, 0.7fr) minmax(110px, 0.5fr) auto auto;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    input,
+    select,
+    button {
+      border-radius: 14px;
+      border: 1px solid rgba(72, 47, 27, 0.14);
+      padding: 14px 16px;
+      font: inherit;
+    }
+
+    input {
+      min-width: 0;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text);
+    }
+
+    select {
+      min-width: 0;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text);
+    }
+
+    button {
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(180deg, var(--accent) 0%, var(--accent-strong) 100%);
+      transition: transform 160ms ease, opacity 160ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    .statusbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(72, 47, 27, 0.08);
+    }
+
+    #editor {
+      min-height: 65vh;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid rgba(72, 47, 27, 0.12);
+      background: #fffdf9;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .cm-editor {
+      height: 65vh;
+      font-size: 15px;
+    }
+
+    .note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 700px) {
+      .shell {
+        width: calc(100vw - 20px);
+        margin: 10px auto;
+        padding: 16px;
+        border-radius: 18px;
+      }
+
+      .controls {
+        grid-template-columns: 1fr;
+      }
+
+      .cm-editor,
+      #editor {
+        height: 70vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="header">
+      <div>
+        <h1 class="title">YCShare</h1>
+        <p class="subtitle">A minimal collaborative editor demo using CodeMirror, Yjs and the current Orleans-backed websocket endpoint.</p>
+      </div>
+    </section>
+
+    <section class="controls">
+      <input id="doc-input" type="text" placeholder="Document name" spellcheck="false">
+      <select id="language-select">
+        <option value="javascript">JavaScript</option>
+        <option value="typescript">TypeScript</option>
+        <option value="json">JSON</option>
+        <option value="python">Python</option>
+        <option value="html">HTML</option>
+        <option value="plaintext">Plain Text</option>
+      </select>
+      <select id="tabsize-select">
+        <option value="2">Tab 2</option>
+        <option value="4">Tab 4</option>
+        <option value="8">Tab 8</option>
+      </select>
+      <button id="join-button" type="button">Join Doc</button>
+      <button id="new-button" type="button">Random Doc</button>
+    </section>
+
+    <section class="statusbar">
+      <span class="pill" id="doc-pill">doc: -</span>
+      <span class="pill" id="meta-pill">meta: javascript, tab 2</span>
+      <span class="pill" id="socket-pill">socket: connecting</span>
+      <span class="pill" id="peers-pill">peers: 1</span>
+      <span class="pill" id="expiry-pill">expires: -</span>
+    </section>
+
+    <section id="editor"></section>
+
+    <p class="note">Open this page in two tabs with the same document name to test real-time sync. Metadata now flows through the create-doc API; awareness and shared text updates both use the current Orleans observer path.</p>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
